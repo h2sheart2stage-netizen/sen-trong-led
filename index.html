@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<title>Sen &amp; Trống · Sân khấu LED</title>
+<meta name="description" content="Từ cánh sen pha lê đến nhịp trống rồng. Một phút hòa tấu trên bảy màn LED.">
+<meta property="og:title" content="Sen &amp; Trống · Sân khấu LED">
+<meta property="og:description" content="Một phút hòa tấu trên bảy màn LED.">
+<meta property="og:image" content="https://h2sheart2stage-netizen.github.io/sen-trong-led/sen-lam.jpg">
+<meta property="og:url" content="https://h2sheart2stage-netizen.github.io/sen-trong-led/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e4c18d}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#18151c,transparent 78%),#08090c;color:#faf5ed;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,1540px,max(74vw,calc((100svh - 210px)*2.37)));padding:25px 0}
+header,h1,aside{display:flex;align-items:center}
+header{justify-content:space-between;margin-bottom:clamp(14px,2.7vh,32px)}
+h1{font:normal clamp(28px,3.4vw,52px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0;gap:.3em}
+em,svg{color:var(--gold)}
+svg{width:1.23em;margin-right:.12em}
+aside{gap:1.6em;color:#d8d4cf;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+aside span{border-left:1px solid #5c5348;padding-left:1.6em;color:var(--gold);letter-spacing:.1em}
+video{display:block;width:100%;aspect-ratio:64/27;background:#000;box-shadow:0 16px 70px #0008;outline:1px solid #ffffff15}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6%;margin-top:clamp(20px,3.7vh,38px)}
+button{cursor:pointer;display:flex;align-items:center;gap:1em;font:inherit;color:#bcb8ba;border:0;border-top:1px solid #3c3b41;background:transparent;padding:18px 0;text-align:left;transition:color .2s,border-color .2s}
+time{font:13px ui-monospace,monospace;color:#9898a2}
+button:is(:hover,:focus-visible,[aria-current=true]){border-color:var(--gold);color:white}
+button:is(:hover,:focus-visible,[aria-current=true]) time{color:var(--gold)}
+a{color:var(--gold)}
+@media(max-width:800px){main{width:94vw}button{flex-direction:column;align-items:start;gap:8px;font-size:14px;padding:12px 0}aside{font-size:10px;letter-spacing:.1em}}
+@media(max-width:560px){aside{font-size:0}aside span{font-size:12px;border:0;padding:0}h1{font-size:26px}nav{gap:8px}time{font-size:11px}button{font-size:clamp(11px,3.3vw,14px)}}
+@media(orientation:landscape) and (max-height:530px){main{padding:0;width:min(100vw,237svh)}header,nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg viewBox="0 0 64 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+<path d="M32 40C21 31 20 17 32 3C44 17 43 31 32 40Z"/>
+<path id="wing" d="M32 40C18 38 9 28 9 12Q25 16 32 40C17 42 9 39 1 25L12 26"/>
+<use href="#wing" transform="translate(64 0) scale(-1 1)"/></svg>Sen <em>&amp;</em> Trống</h1>
+<aside>Sân khấu LED <span>01:00</span></aside>
+</header>
+<video controls playsinline preload="metadata" poster="sen-lam.jpg" src="sen-trong.mp4" aria-label="Sen và Trống, hòa tấu và mô phỏng sân khấu bảy màn LED"></video>
+<nav aria-label="Chọn đoạn để phát">
+<button data-s="0" aria-current="true"><time>00:00</time>Sen Lam</button>
+<button data-s="30.1"><time>00:30</time>Trống Rồng</button>
+<button data-s="47.6"><time>00:47</time>Hội tụ</button>
+<button data-s="52.6"><time>00:52</time>Kết màn</button>
+</nav>
+<p hidden>Trình duyệt chưa phát được video. <a href="sen-trong.mp4">Mở trực tiếp bản MP4</a></p>
+</main>
+<script>
+const film=document.querySelector('video'), cues=[...document.querySelectorAll('button')];
+function sync(){
+ const cue=cues.filter(b=>+b.dataset.s<=film.currentTime+.001).pop();
+ cues.forEach(b=>b.setAttribute('aria-current',String(b===cue)));
+}
+for(const b of cues)b.onclick=()=>{film.currentTime=Number(b.dataset.s);film.play().catch(()=>{if(film.error)fallback()})};
+function fallback(){document.querySelector('p').hidden=false}
+film.addEventListener('timeupdate',sync);
+film.addEventListener('seeked',sync);
+film.addEventListener('error',fallback);
+if(film.error)fallback();
+</script>
+</body>
+</html>
